@@ -1,11 +1,11 @@
 {
   "schema": "kujo.workflow-tool-integration/v1",
-  "audit_id": "kujo-workflows-audit-2026-11-21",
+  "audit_id": "kujo-workflows-audit-2026-11-28",
   "tools": [
     {
       "tool": "tribunal",
       "canonical_repo": "../tribunal",
-      "actual_version": "current main at e3ccd21",
+      "actual_version": "current main at 580ef93",
       "current_usage": [
         "tribunal-decision-gate"
       ],
@@ -105,7 +105,7 @@
     {
       "tool": "watchdog",
       "canonical_repo": "../watchdog",
-      "actual_version": "current main at 7a0bd9a",
+      "actual_version": "current main at b710cba",
       "current_usage": [
         "ai-sdk-watchdog-showcase"
       ],
@@ -130,7 +130,7 @@
     {
       "tool": "workcell",
       "canonical_repo": "../workcell",
-      "actual_version": "current main at a276a92",
+      "actual_version": "current main at bc3f47a",
       "current_usage": [
         "workcell-execution-gate"
       ],
@@ -180,7 +180,7 @@
     {
       "tool": "casefile",
       "canonical_repo": "../casefile",
-      "actual_version": "current main at f26df30",
+      "actual_version": "current main at 92e1d9b",
       "current_usage": [
         "agency-verified-fix-loop",
         "casefile-incident-evidence-packet",
@@ -207,7 +207,7 @@
     {
       "tool": "runledger",
       "canonical_repo": "../runledger",
-      "actual_version": "current main at e0187ea",
+      "actual_version": "current main at ab0ec5d",
       "current_usage": [
         "agency-runner",
         "agency-verified-fix-loop",
@@ -241,7 +241,7 @@
     {
       "tool": "scout",
       "canonical_repo": "../scout",
-      "actual_version": "current main at f3a874f",
+      "actual_version": "current main at 6c3bcc4",
       "current_usage": [
         "agency-runner",
         "agency-verified-fix-loop",
@@ -267,7 +267,7 @@
     {
       "tool": "fence",
       "canonical_repo": "../fence",
-      "actual_version": "current branch at 07006f3",
+      "actual_version": "current branch at d317304",
       "current_usage": [
         "codebase-cleanup"
       ],
@@ -290,7 +290,7 @@
     {
       "tool": "concord",
       "canonical_repo": "../concord",
-      "actual_version": "current main at 4ca5112",
+      "actual_version": "current main at f8812e7",
       "current_usage": [
         "codebase-cleanup"
       ],
@@ -313,7 +313,7 @@
     {
       "tool": "kennel",
       "canonical_repo": "../kennel",
-      "actual_version": "current branch at 26e8a06",
+      "actual_version": "current branch at 8e12896",
       "current_usage": [
         "codebase-cleanup",
         "owned-agent-project"
@@ -364,7 +364,7 @@
     {
       "tool": "patchbrief",
       "canonical_repo": "../patchbrief",
-      "actual_version": "current main at 321d961",
+      "actual_version": "current main at 92c5cc8",
       "current_usage": [
         "agency-verified-fix-loop",
         "feature-card-workflow",
@@ -389,7 +389,7 @@
     {
       "tool": "shipcheck",
       "canonical_repo": "../shipcheck",
-      "actual_version": "current main at 111bfc8",
+      "actual_version": "current main at 7eedd9e",
       "current_usage": [
         "agency-verified-fix-loop",
         "feature-card-workflow",
@@ -414,7 +414,7 @@
     {
       "tool": "eval",
       "canonical_repo": "../eval",
-      "actual_version": "current main at 926577b",
+      "actual_version": "current main at ddb89bc",
       "current_usage": [
         "agency-verified-fix-loop",
         "feature-card-workflow",
@@ -446,7 +446,7 @@
     {
       "tool": "kujo",
       "canonical_repo": "../kujo",
-      "actual_version": "current main at f4a9f7f",
+      "actual_version": "current main at 1e44df0c",
       "current_usage": [
         "owned-agent-project",
         "publishing-house-*",
@@ -477,7 +477,7 @@
     {
       "tool": "packwrite",
       "canonical_repo": "../packwrite",
-      "actual_version": "current main at 3f0cbf4",
+      "actual_version": "current main at b846753",
       "current_usage": [
         "agency-runner",
         "agency-verified-fix-loop",
