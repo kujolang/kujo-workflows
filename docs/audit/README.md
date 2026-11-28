@@ -1,11 +1,16 @@
 # Kujo Workflow Ecosystem Audit
 
-Audit ID: `kujo-workflows-audit-2026-11-21`
-Captured: `2026-11-21T11:00:00-05:00` (UTC `2026-11-21T16:00:00Z`)
+Audit ID: `kujo-workflows-audit-2026-11-28`
+Captured: `2026-11-28T14:00:00-05:00` (UTC `2026-11-28T19:00:00Z`)
 
 The machine-readable source of truth is [`workflow-catalog.json`](workflow-catalog.json). The validator resolves skill identities from the checked-out `kujo-skills` repository and tool identities from sibling repositories; it fails closed on missing skills, non-canonical paths, unknown tools, missing workflow entries, or missing documentation.
 
 ## Scope and disposition
+
+- The 2026-11-28 audit reviewed sibling repositories changed since 2026-11-21, with priority on Kujo, Kujo Agents, SiteKit, Workcell, VideoOps Factory, Watchdog, Eval, Tribunal, MCP, Ability, SSG, Scout, Spec, and Intake. Recent hardening and performance commits did not change a workflow-facing command, contract, input/output shape, acceptance boundary, or supported relationship. The canonical catalog remains at 44 workflows.
+- Tool evidence was refreshed to current clean sibling heads for the affected integrations. Kujo Agents and VideoOps Factory changes were reviewed as implementation evidence for the existing VideoOps boundary; no new workflow or publication relationship was promoted.
+- The installed `$kujo-workflow-auditor` skill remains unavailable, so this audit used repository instructions, workflow source, sibling implementations, contracts, and validators.
+- WebOps fixture tests are partially blocked because SiteProbe finds no configured `KUJO_BIN` in the test environment; no WebOps regression or compatibility claim is made from those failures. The representative Tribunal, Relay, and Workcell gates are also blocked before proof because the local Kujo release binary is absent; Workcell additionally requires the Docker runtime. No blocked gate is treated as a pass.
 
 - The 2026-11-21 audit refreshed stale support evidence exposed by current Kujo, Kujo Agents, Kujo Skills, AI SDK, and Howl checkouts. AI SDK provider-registry, RAG adapter, and SiteKit 1.2 changes were reviewed without promoting new workflow relationships.
 - Current `kujo-skills` release-readiness passed. AI Chat and Watchdog verification were run, but each retained sibling-local failures; those failures do not invalidate the fixture workflow contract and remain watch items. Kujo workspace tests were blocked by host disk exhaustion before compilation completed.
@@ -32,7 +37,8 @@ The machine-readable source of truth is [`workflow-catalog.json`](workflow-catal
 ## Files
 
 - [`workflow-catalog.json`](workflow-catalog.json) — machine-readable active workflow inventory and canonical skill/tool references.
-- [`WEEKLY_AUDIT_2026_11_21.md`](WEEKLY_AUDIT_2026_11_21.md) — latest weekly drift review.
+- [`WEEKLY_AUDIT_2026_11_28.md`](WEEKLY_AUDIT_2026_11_28.md) — latest weekly drift review.
+- [`WEEKLY_AUDIT_2026_11_21.md`](WEEKLY_AUDIT_2026_11_21.md) — previous weekly drift review.
 - [`WEEKLY_AUDIT_2026_11_07.md`](WEEKLY_AUDIT_2026_11_07.md) — latest weekly drift review.
 - [`skill-compatibility-matrix.json`](skill-compatibility-matrix.json) — workflow-to-skill status, action, and evidence.
 - [`tool-integration-matrix.json`](tool-integration-matrix.json) — current/proposed tool use, gaps, risks, tests, and rollback.
