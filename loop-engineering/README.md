@@ -71,7 +71,7 @@ Checklist mode classifies Markdown tasks before any local work:
 /path/to/loop-engineering/scripts/run-workflow.sh --checklist docs/checklist.md
 ```
 
-Artifacts are written to `.loop-engineering/SUMMARY.md`, `ledger.tsv`, `blockers.md`, and `iterations/001/`. The old placeholder loop is still available, but only by request:
+Each invocation writes its own `SUMMARY.md`, `outcome.yml`, `ledger.tsv`, and iteration evidence under `.loop-engineering/runs/<run-id>/`. A successful run requires a passing acceptance gate for the recorded candidate. The old placeholder loop is still available, but only by request:
 
 ```bash
 bash scripts/run-workflow.sh --demo

@@ -1,89 +1,70 @@
 # Loop Engineering HOWTO
 
-How to adopt the portable Goal → Context → Agent → Evaluation → Stop loop in your
-own system. See [`loop.spec.yml`](loop.spec.yml) for the canonical contract and
-the workflow [`README.md`](README.md) for the conceptual overview.
+Run the Bash driver from the target repository with Git available. The [loop specification](loop.spec.yml) describes the portable workflow contract.
 
-## 1. Initialize A Target Repo
+## Configure acceptance
 
-From any repo:
+Run `/path/to/loop-engineering/scripts/init-repo-loop.sh` and edit `.loop-engineering/loop.yml`. The template starts with an empty gate list. Set an objective and add checks that test whether it has been achieved.
 
-```bash
-/path/to/loop-engineering/scripts/init-repo-loop.sh
+```yaml
+objective: "Verify that the package passes its offline acceptance suite."
+eval_gates:
+  - id: diff_check
+    command: "git diff --check"
+    required: true
+    acceptance: false
+  - id: offline_acceptance
+    command: "make test-offline"
+    required: true
 ```
-
-This creates:
-
-```text
-.loop-engineering/
-  loop.yml
-  ledger.tsv
-  SUMMARY.md
-  iterations/
-  blockers.md
-  evidence/
-```
-
-The generated `loop.yml` includes the task objective, optional checklist file,
-stop bounds, allowed/blocked actions, eval gates, commit policy, and optional
-Strata memory hook.
-
-## 2. Run A Real Config
-
-Edit `.loop-engineering/loop.yml`, then run:
 
 ```bash
 /path/to/loop-engineering/scripts/run-workflow.sh --config .loop-engineering/loop.yml
 ```
 
-Running `scripts/run-workflow.sh` without `--config`, `--checklist`, or `--demo`
-fails with usage. The demo evaluator no longer runs by default.
+The driver reads the block-list config shown above. Each gate has a unique ID, a single-line shell command, and optional `required` and `acceptance` booleans. Both default to true. The standard whitespace check always counts as hygiene. Use `acceptance: false` for checks that do not verify the objective. Optional `when_files_match` block-list globs match repository-relative paths, including new non-ignored files, staged changes, renames and deletions. Use an unconditional acceptance gate when verifying an existing revision. Place inexpensive checks first. Use `fail_fast: true` on required prerequisites to stop after failure. Known required external failures also short-circuit the remaining gates. Optional failures are recorded separately.
 
-## 3. Checklist Mode
+Commands and hooks run as the current operator. Use trusted configs and scripts. The adapter or host runtime owns permissions, isolation, and approval for side effects.
 
-Classify Markdown task lists before acting:
-
-```bash
-/path/to/loop-engineering/scripts/run-workflow.sh --checklist docs/some-checklist.md
-```
-
-Items are written to `.loop-engineering/checklist.tsv` as one of:
-`local-fixable`, `already-done`, `external-blocked`, `policy-blocked`,
-`requires-human-approval`, `out-of-repo`, `needs-contract-first`, or
-`needs-release-pipeline`. The summary keeps non-local items in `Remaining` and
-records external blockers with evidence in `blockers.md`.
-
-## 4. Bind Adapters (optional)
-
-The driver can run an action command before gates:
+## Checklist mode
 
 ```bash
-LOOP_ACT_CMD="your-agent-or-script-here" \
-/path/to/loop-engineering/scripts/run-workflow.sh --config .loop-engineering/loop.yml
+/path/to/loop-engineering/scripts/run-workflow.sh --checklist docs/checklist.md
 ```
 
-Eval gates come from `loop.yml`. Each gate has an `id`, `command`, `required`,
-and optional `when_files_match` globs. Required failures stop the loop; known
-registry, SSH, network, approval, and release-pipeline failures are normalized
-into structured blocker records.
+The driver snapshots checkbox classifications before the action and refreshes them after verification. `checklist.tsv` records `local-fixable`, `already-done`, `external-blocked`, `policy-blocked`, `requires-human-approval`, `out-of-repo`, `needs-contract-first`, or `needs-release-pipeline`. A checked item records the checklist author's declaration. Gate receipts record acceptance. A verified run with unchecked items is `partial`.
 
-## 5. Commit And Push Policy
+## Repair and evaluation
 
-Commits are opt-in:
+Without an action hook the driver evaluates once. To run a bounded repair loop, supply a trusted command.
+
+```bash
+LOOP_ACT_CMD="./repair.sh" \
+  /path/to/loop-engineering/scripts/run-workflow.sh --config .loop-engineering/loop.yml
+```
+
+The action receives `LOOP_ITERATION`, `LOOP_RUN_DIR`, `LOOP_PREVIOUS_GATE_RESULTS`, and `LOOP_PREVIOUS_EVAL_LOG`. The two previous-evidence values are empty for the first action. After a required check fails, an action may propose a different candidate. A previously evaluated fingerprint stops the run before another gate invocation. Required-pass count bounds stalled repairs alongside `max_iterations` and `max_consecutive_failures`. Each accepted candidate must pass the applicable required gates in its own iteration. Gates should leave product inputs unchanged and put generated outputs in ignored locations. The runner detects candidate changes across evaluation and records an unverified outcome.
+
+## Evidence and automation
+
+Read the invocation directory printed by the driver. By default it is `.loop-engineering/runs/<run-id>/`. Set `LOOP_ENGINEERING_DIR` to use another state directory. That directory is outside the product diff and path matching. Each run retains its own config snapshot, `SUMMARY.md`, `outcome.yml`, ledger, blockers, and numbered iteration receipts. Iterations include a candidate fingerprint, Git revision, product patch, and per-gate status, exit code, and duration. The run directory and receipts form the history. Existing tracked legacy receipts are preserved. Untracked state-root summary and outcome files are convenience copies of the latest completed run.
+
+A completed invocation exits zero, including for a blocked, failed, or unverified verdict. Automation should read the invocation's `outcome.yml` and require `verdict: success` for success. `verification` and `delivery` explain the result independently. An interrupted invocation leaves its own incomplete receipt and preserves previous runs. The checkout lock prevents concurrent driver invocations. After an unclean process stop, check that the previous runner is gone before removing an abandoned lock directory and starting a new run.
+
+## Commit and push policy
 
 ```yaml
 commit:
   enabled: true
-  strategy: small_meaningful
   push: false
+  paths:
+    - "src/feature.kujo"
+    - "tests/feature_tests.kujo"
 ```
 
-When `push: true`, a push failure is recorded as an external blocker instead of
-being reported as a workflow success.
+Automated commits require an existing Git revision, an unstaged index, a successful overall verdict, and an explicit list covering every changed product file. The driver stages only those verified file paths. It records the commit SHA and never amends it to add generated receipts. With `push: true`, the driver pushes the recorded SHA to the corresponding named branch on `origin`. A failed push produces a blocked verdict and preserves the verified local commit.
 
-## 6. Optional Strata Hook
-
-The config can request a final Strata handoff:
+## Optional Strata hook
 
 ```yaml
 memory:
@@ -94,41 +75,4 @@ memory:
   retrieval_tests: true
 ```
 
-If `LOOP_MEMORY_CMD` is set, the driver invokes it with the generated memory
-request file. Otherwise it writes `.loop-engineering/evidence/strata-memory-request.md`
-for the agent or host runtime to fulfill.
-
-## 7. Drive It With A Real Agent
-
-The reference driver enforces the control flow but does not call a model. To run a
-true autonomous loop, hand the driver's contract to your agent runtime:
-
-1. Load `loop.spec.yml` as the goal/policy.
-2. Translate the `goal`, `agent`, `evaluation`, approval, and stop sections in [`loop.spec.yml`](loop.spec.yml) into the driver's system instruction.
-3. Implement the `act` capability with your agent + tools; keep `evaluate` independent of `act` where possible.
-4. Append every decision to the ledger and honor the stop conditions verbatim.
-
-In Kujo, `dispatch` provides orchestration and `agents-sdk` provides worker and
-handoff primitives. Muzzle remains optional; missing Muzzle is not a blocker for
-repo-local initialization or evidence capture.
-
-## 8. Run It Unattended
-
-- **CI**: invoke `scripts/run-workflow.sh` as a job step; the script exits `0` on any clean stop, so gate the pipeline on the `SUMMARY.md` verdict, not just exit code.
-- **Scheduled**: wrap it in a cron/routine with a hard `LOOP_MAX_ITERATIONS` and a `before_ship` approval gate so the job opens a change request but never merges itself.
-- **Resume**: pass `RESUME_FROM=<timestamp>` semantics through your record adapter to continue an interrupted run (the driver writes everything needed to resume into the run dir).
-
-## 9. Human-In-The-Loop
-
-Approval gates pause the loop. When a risky action, scope expansion, or ship is
-reached, the loop records the gate and stops with `request_changes`/`approved`/
-`rejected`. A rejected gate is a **stop**, not a retry. Keep these gates in
-`loop.spec.yml` so reviewers can see exactly when they will be asked.
-
-## 10. Troubleshooting
-
-- **Loop "fails" but exit code is 0** — by design: a clean stop (stall, budget, blocked) is a valid outcome. Read the verdict in `SUMMARY.md`.
-- **The driver only prints usage** — pass `--config`, `--checklist`, or `--demo`; there is no implicit placeholder run.
-- **Loop never stops in your runtime** — you skipped a stop condition; the contract requires at least `max_iterations` and `max_no_progress`.
-- **Eval always passes/fails** — confirm each `eval_gates.command` returns a real exit code (`0` = pass).
-- **Context keeps growing** — you are dumping instead of fetching on demand; add `muzzle`/summarization and re-fetch each iteration.
+The driver writes `evidence/strata-memory-request.md` after finalizing the run. It passes the request path to `LOOP_MEMORY_CMD` if configured and records hook status separately. The hook is responsible for durable writes and retrieval checks.

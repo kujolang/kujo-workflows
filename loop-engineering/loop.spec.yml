@@ -154,6 +154,8 @@ record:
   fallback: "append_log"
   telemetry_adapter: "watchdog"
 outputs:
+  run_directory: ".loop-engineering/runs/<run-id>/"
+  outcome: "outcome.yml"
   summary: "SUMMARY.md"
   ledger: "ledger.tsv"
   per_iteration_dir: "iterations/"

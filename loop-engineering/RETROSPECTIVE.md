@@ -2,6 +2,8 @@
 
 Baseline examined on December 7, 2026 at Kujo Workflows `402cb6b`. The Bash driver at that revision matches the driver introduced in `80d2215`. This review covers the repository-local driver. Host integrations and the portable [loop specification](loop.spec.yml) can impose additional controls.
 
+The [operator guide](HOWTO.md) documents the current runner and migration from the audited baseline. Use the observations below as regression criteria.
+
 ## What held up in practice
 
 Repository-specific gates gave maintainers a repeatable verification step. Focused acceptance tests, clean-install checks, browser flows, and release checks supplied stronger evidence when they ran against an identifiable revision. A loop could close its local objective and still retain a separately named publication or infrastructure blocker. The strongest runs paired the receipt with Git and independent evidence such as CI, acceptance tests, or a benchmark.
@@ -19,7 +21,7 @@ Many retained runs used the driver to verify work implemented by an agent outsid
 | The checklist report uses classification from before the action. An optional gate with an external error can also produce a blocked run. | An item fixed in the action can still appear open, and optional infrastructure can prevent an otherwise valid local result. Both reproduced in disposable repositories. | Refresh item state after evaluation and distinguish verified completion from a checked box. Preserve optional failures and their evidence without treating them as required blockers. |
 | Publication runs after the summary is written. The commit path stages broadly and can run after an unsuccessful gate verdict. | Local verification and successful delivery can diverge. Unrelated work may be included in a commit. | Require verified scope before staging, stage explicit task paths, report revision and push outcome independently, and write the final receipt after the outcome is known. |
 
-Known required external failures stopped immediately in a control fixture and retained a named blocker. Preserve this behavior while distinguishing external blockers from product failures and optional capability gaps. The current CLI uses an exit status of zero for a clean stop, including a blocked run. Until a machine-readable outcome contract is available, automation must read the verdict as described in the [HOWTO](HOWTO.md).
+Known required external failures stopped immediately in a control fixture and retained a named blocker. Preserve this behavior while distinguishing external blockers from product failures and optional capability gaps. The current CLI uses an exit status of zero for a clean stop, including a blocked run. The current machine-readable outcome and compatibility exit behavior are described in the [HOWTO](HOWTO.md).
 
 ## Hardening order
 
