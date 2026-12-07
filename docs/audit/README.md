@@ -1,5 +1,16 @@
 # Kujo Workflow Ecosystem Audit
 
+Audit ID: `kujo-workflows-audit-2026-12-07`
+Captured: `2026-12-07T00:00:00-05:00` (UTC `2026-12-07T05:00:00Z`)
+
+The 2026-12-07 audit reviewed sibling repositories changed since 2026-11-28,
+including Kujo, Eval, Watchdog, Kujo Skills, Kujo Agents, and the newly seeded
+Citadel source. No workflow-facing command, contract, input/output shape, or
+validated compatibility relationship changed. Current evidence pins advanced
+for Kujo, Eval, Watchdog, and Kujo Skills; the 44-workflow catalog and all
+existing compatibility, routing, fixture, and deferred boundaries remain
+current.
+
 Audit ID: `kujo-workflows-audit-2026-11-28`
 Captured: `2026-11-28T14:00:00-05:00` (UTC `2026-11-28T19:00:00Z`)
 
@@ -37,6 +48,7 @@ The machine-readable source of truth is [`workflow-catalog.json`](workflow-catal
 ## Files
 
 - [`workflow-catalog.json`](workflow-catalog.json) — machine-readable active workflow inventory and canonical skill/tool references.
+- [`WEEKLY_AUDIT_2026-12-07.md`](WEEKLY_AUDIT_2026-12-07.md) — latest weekly drift review.
 - [`WEEKLY_AUDIT_2026_11_28.md`](WEEKLY_AUDIT_2026_11_28.md) — latest weekly drift review.
 - [`WEEKLY_AUDIT_2026_11_21.md`](WEEKLY_AUDIT_2026_11_21.md) — previous weekly drift review.
 - [`WEEKLY_AUDIT_2026_11_07.md`](WEEKLY_AUDIT_2026_11_07.md) — latest weekly drift review.
