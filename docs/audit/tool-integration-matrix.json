@@ -1,6 +1,6 @@
 {
   "schema": "kujo.workflow-tool-integration/v1",
-  "audit_id": "kujo-workflows-audit-2026-11-28",
+  "audit_id": "kujo-workflows-audit-2026-12-07",
   "tools": [
     {
       "tool": "tribunal",
@@ -105,7 +105,7 @@
     {
       "tool": "watchdog",
       "canonical_repo": "../watchdog",
-      "actual_version": "current main at b710cba",
+      "actual_version": "current main at 9f3005d",
       "current_usage": [
         "ai-sdk-watchdog-showcase"
       ],
@@ -414,7 +414,7 @@
     {
       "tool": "eval",
       "canonical_repo": "../eval",
-      "actual_version": "current main at ddb89bc",
+      "actual_version": "current main at aadd932",
       "current_usage": [
         "agency-verified-fix-loop",
         "feature-card-workflow",
@@ -446,7 +446,7 @@
     {
       "tool": "kujo",
       "canonical_repo": "../kujo",
-      "actual_version": "current main at 1e44df0c",
+      "actual_version": "current main at bc0abce",
       "current_usage": [
         "owned-agent-project",
         "publishing-house-*",
