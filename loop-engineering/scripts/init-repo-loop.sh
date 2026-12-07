@@ -3,7 +3,7 @@ set -euo pipefail
 
 STATE_DIR="${LOOP_ENGINEERING_DIR:-.loop-engineering}"
 
-mkdir -p "$STATE_DIR/iterations" "$STATE_DIR/evidence"
+mkdir -p "$STATE_DIR/runs" "$STATE_DIR/evidence"
 
 if [ ! -f "$STATE_DIR/loop.yml" ]; then
   cat > "$STATE_DIR/loop.yml" <<'EOF'
@@ -24,47 +24,15 @@ blocked_actions:
   - destructive_cleanup
   - production_config_change
 
-eval_gates:
-  - id: php_tests
-    command: "cd connector-plugin && composer test"
-    required: true
-    when_files_match:
-      - "connector-plugin/**"
-
-  - id: node_install
-    command: "pnpm install --frozen-lockfile"
-    required: true
-    when_files_match:
-      - "package.json"
-      - "pnpm-lock.yaml"
-      - "src/**"
-
-  - id: node_tests
-    command: "pnpm test"
-    required: true
-    when_files_match:
-      - "src/**"
-
-  - id: typecheck
-    command: "pnpm run typecheck"
-    required: true
-    when_files_match:
-      - "src/**"
-
-  - id: build
-    command: "pnpm run build"
-    required: true
-    when_files_match:
-      - "src/**"
-
-  - id: diff_check
-    command: "git diff --check"
-    required: true
+# Add at least one required gate that tests the objective.
+# Whitespace and other hygiene checks alone leave the run unverified.
+eval_gates: []
 
 commit:
   enabled: false
   strategy: small_meaningful
   push: false
+  paths: []
 
 memory:
   enabled: false
@@ -75,7 +43,6 @@ memory:
 EOF
 fi
 
-[ -f "$STATE_DIR/ledger.tsv" ] || printf 'iteration\taction\tverdict\tprogress\tevidence\tjustification\n' > "$STATE_DIR/ledger.tsv"
 [ -f "$STATE_DIR/SUMMARY.md" ] || cat > "$STATE_DIR/SUMMARY.md" <<'EOF'
 # Loop Engineering Summary
 
