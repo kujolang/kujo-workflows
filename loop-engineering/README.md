@@ -47,6 +47,7 @@ Unlike the other kits in this repo, Loop Engineering is not a single concrete de
 | --- | --- |
 | [`loop.spec.yml`](loop.spec.yml) | Canonical machine-readable loop contract: goal, context sources, eval gates, stop conditions, approval gates, and adapters. |
 | [`HOWTO.md`](HOWTO.md) | How to adopt and run the loop in your own system. |
+| [`RETROSPECTIVE.md`](RETROSPECTIVE.md) | Field findings and acceptance criteria for hardening the local runner. |
 | [`scripts/init-repo-loop.sh`](scripts/init-repo-loop.sh) | Repo-local initializer that creates `.loop-engineering/` state, config, ledger, evidence, blockers, and summary files. |
 | [`scripts/run-workflow.sh`](scripts/run-workflow.sh) | A portable loop driver with explicit demo, config, and Markdown checklist modes. |
 
