@@ -7,6 +7,8 @@ import json
 import os
 import re
 import sys
+from collections.abc import Callable
+from functools import cache
 from pathlib import Path
 from urllib.parse import unquote
 
@@ -76,7 +78,7 @@ def normalize_target(raw: str) -> str:
     return unquote(match.group(1) if match else target)
 
 
-def validate_link(source: Path, raw: str, failures: list[str]) -> None:
+def validate_link(source: Path, raw: str, failures: list[str], get_anchors: Callable[[Path], set[str]]) -> None:
     target = normalize_target(raw)
     if not target or target.startswith(("http://", "https://", "mailto:", "data:")):
         return
@@ -91,7 +93,7 @@ def validate_link(source: Path, raw: str, failures: list[str]) -> None:
         failures.append(f"{source.relative_to(ROOT)}: missing link target: {target}")
         return
     if separator and fragment and destination.suffix.lower() == ".md":
-        if fragment.lower() not in anchors(destination):
+        if fragment.lower() not in get_anchors(destination):
             failures.append(f"{source.relative_to(ROOT)}: missing Markdown anchor: {target}")
 
 
@@ -148,14 +150,15 @@ def main() -> int:
         failures.append("LICENSE: expected MIT License text")
 
     files = markdown_files()
+    get_anchors = cache(anchors)
     for path in files:
         text = path.read_text(encoding="utf-8")
         if "/Users/" in text:
             failures.append(f"{path.relative_to(ROOT)}: contains a maintainer-specific /Users path")
         for raw in INLINE_LINK.findall(text):
-            validate_link(path, raw, failures)
+            validate_link(path, raw, failures, get_anchors)
         for raw in REFERENCE_LINK.findall(text):
-            validate_link(path, raw, failures)
+            validate_link(path, raw, failures, get_anchors)
 
     if failures:
         print("documentation validation: FAIL", file=sys.stderr)
