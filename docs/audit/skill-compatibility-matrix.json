@@ -1,9 +1,9 @@
 {
   "schema": "kujo.workflow-skill-compatibility/v1",
-  "audit_id": "kujo-workflows-audit-2026-12-07",
+  "audit_id": "kujo-workflows-audit-2026-12-12",
   "skills_repository": {
     "path": "../kujo-skills",
-    "commit": "15f7f17",
+    "commit": "c9b8443",
     "branch": "main"
   },
   "relationships": [
