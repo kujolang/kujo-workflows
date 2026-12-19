@@ -1,5 +1,7 @@
 # Kujo Workflow Ecosystem Audit
 
+The latest weekly audit is [`WEEKLY_AUDIT_2026-12-19.md`](WEEKLY_AUDIT_2026-12-19.md).
+
 Audit ID: `kujo-workflows-audit-2026-12-07`
 Captured: `2026-12-07T00:00:00-05:00` (UTC `2026-12-07T05:00:00Z`)
 
@@ -48,7 +50,9 @@ The machine-readable source of truth is [`workflow-catalog.json`](workflow-catal
 ## Files
 
 - [`workflow-catalog.json`](workflow-catalog.json) — machine-readable active workflow inventory and canonical skill/tool references.
-- [`WEEKLY_AUDIT_2026-12-07.md`](WEEKLY_AUDIT_2026-12-07.md) — latest weekly drift review.
+- [`WEEKLY_AUDIT_2026-12-19.md`](WEEKLY_AUDIT_2026-12-19.md) — latest weekly drift review.
+- [`WEEKLY_AUDIT_2026-12-12.md`](WEEKLY_AUDIT_2026-12-12.md) — previous weekly drift review.
+- [`WEEKLY_AUDIT_2026-12-07.md`](WEEKLY_AUDIT_2026-12-07.md) — previous weekly drift review.
 - [`WEEKLY_AUDIT_2026_11_28.md`](WEEKLY_AUDIT_2026_11_28.md) — latest weekly drift review.
 - [`WEEKLY_AUDIT_2026_11_21.md`](WEEKLY_AUDIT_2026_11_21.md) — previous weekly drift review.
 - [`WEEKLY_AUDIT_2026_11_07.md`](WEEKLY_AUDIT_2026_11_07.md) — latest weekly drift review.
