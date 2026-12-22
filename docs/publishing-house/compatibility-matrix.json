@@ -1,10 +1,10 @@
 {
   "schema_name": "publishing-house.compatibility-matrix",
   "schema_version": "1.0.0",
-  "tested_at": "2026-11-21T16:00:00Z",
+  "tested_at": "2026-12-22T15:26:06Z",
   "kujo": {
-    "version": "1.9.0",
-    "commit": "f4a9f7f961e4b4c4cc8fbd546170d112a90b6fc0"
+    "version": "1.11.0",
+    "commit": "82c79a67849d8b8c1ddf6998df3a64dea2c7aadc"
   },
   "dispatch": {
     "version": "1.3.0-candidate",
