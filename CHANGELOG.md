@@ -4,8 +4,10 @@ All notable changes to Kujo Workflows are documented here.
 
 The format follows Keep a Changelog and Semantic Versioning.
 
-## [Unreleased]
+## [0.6.3] - 2026-12-23
 
+- Verify compatibility with the official Kujo 1.11.0 release.
+- Bind Loop Engineering verdicts to verified candidates, resolve the configured VideoOps Producer and scope temporary paths. The workflow kits remain a local technical preview.
 ## [0.6.2] - 2026-10-22
 
 - Require patched Node.js versions for workflow tooling.
