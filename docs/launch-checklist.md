@@ -1,6 +1,6 @@
 # Launch Checklist
 
-Current launch scope: `locally verified support/distribution technical preview` (`0.6.2`). Repository-owned validation, WebOps fixture workflows, the locked Publishing House all-eleven installation proof, the Publishing House Operator control layer, and the credential-free VideoOps integration proof pass on the development host. Hosted runner behavior, live external-provider workflows, and clean-machine installation on a separate host are not complete.
+Current launch scope: `locally verified support/distribution technical preview` (`0.6.3`). Repository-owned validation, WebOps fixture workflows, the locked Publishing House all-eleven installation proof, the Publishing House Operator control layer, and the credential-free VideoOps integration proof pass on the development host. Hosted runner behavior, live external-provider workflows, and clean-machine installation on a separate host are not complete.
 
 The synchronized three-tool contract is `docs/webops-toolchain-contract.json`.
 Its release evidence is

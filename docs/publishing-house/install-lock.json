@@ -3,8 +3,8 @@
   "schema_version": "1.0.0",
   "workflow_version": "0.1.0",
   "kujo": {
-    "version": "1.9.0",
-      "commit": "f4a9f7f961e4b4c4cc8fbd546170d112a90b6fc0",
+    "version": "1.11.0",
+    "commit": "82c79a67849d8b8c1ddf6998df3a64dea2c7aadc",
     "repository": "https://github.com/kujolang/kujo.git"
   },
   "repositories": {
